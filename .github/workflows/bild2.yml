@@ -1,7 +1,5 @@
-name: Build against newest Paper API
+name: Build TrollMenu
 on:
-  schedule:
-    - cron: "0 6 * * 1"
   push:
   workflow_dispatch:
 jobs:
@@ -13,8 +11,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - name: Bump to latest paper-api
-        run: mvn -B versions:update-property -Dproperty=paper.version -DallowSnapshots=false
       - name: Build
         run: mvn -B clean package
       - uses: actions/upload-artifact@v4
